@@ -1,0 +1,44 @@
+# Default configuration for Ollama OpenAI API Compatibility
+#
+# These settings control how the client connects to and interacts
+# with the Ollama server via its OpenAI-compatible endpoints.
+
+server:
+  # Ollama server base URL
+  # The server exposes OpenAI-compatible endpoints at /v1/* prefix
+  base_url: "http://localhost:11434"
+
+  # Request timeout in seconds
+  timeout: 120
+
+  # API key (Ollama doesn't require one, but frameworks may expect it)
+  api_key: "ollama"
+
+# Default model settings
+model:
+  # Default model for chat completions
+  chat_model: "llama3.2"
+
+  # Default model for text completions
+  completion_model: "llama3.2"
+
+  # Default model for embeddings
+  embedding_model: "nomic-embed-text"
+
+# Default generation parameters
+# These map to OpenAI parameters, which Ollama's middleware translates:
+#   temperature -> options.temperature
+#   top_p -> options.top_p
+#   max_tokens -> options.num_predict
+generation:
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 2048
+
+# Supported OpenAI-compatible endpoints
+# These are registered in server/routes.go:L1560-1660
+endpoints:
+  chat_completions: "/v1/chat/completions"
+  completions: "/v1/completions"
+  embeddings: "/v1/embeddings"
+  models: "/v1/models"
